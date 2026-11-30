@@ -4,234 +4,338 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Osée Diampo · Développeur web, IA & création digitale</title>
-<meta name="description" content="Portfolio d'Osée Diampo : développement web (Next.js, Supabase, Stripe, Shopify), intégration de l'IA, automatisation, création vidéo IA et marketing digital. Basé à Rouen, en télétravail.">
+<meta name="description" content="Portfolio d'Osée Diampo : développement web (Next.js, Supabase, Stripe, Shopify), intégration de l'IA, automatisation, vidéo IA et marketing digital. Rouen, en télétravail.">
 <meta property="og:title" content="Osée Diampo · Développeur web, IA & création digitale">
 <meta property="og:description" content="Sites sur mesure, IA, automatisation, vidéo et marketing. Autodidacte, ex-footballeur professionnel.">
+<meta property="og:image" content="img/portrait.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Cormorant+Garamond:ital,wght@1,500&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1C1C1A; --ink-2:#2A2A27; --ivory:#F6F2EA; --stone:#E7E1D6; --sand:#CFC4B0;
-    --bronze:#A67C52; --bronze-2:#C49A6C; --muted:#6E6A62;
-    --serif:'Cormorant Garamond',Georgia,serif; --mono:'DM Mono',ui-monospace,monospace; --sans:'DM Sans',system-ui,sans-serif;
-    --max:1180px;
+    --ink:#161614; --ink-2:#2A2A27; --ivory:#F4EFE6; --stone:#E6DFD2; --sand:#CDBFA8;
+    --bronze:#A67C52; --bronze-2:#D3A877; --muted:#6E6A62;
+    --display:'Archivo',system-ui,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+    --mono:'DM Mono',ui-monospace,monospace; --sans:'DM Sans',system-ui,sans-serif;
+    --max:1240px; --r:20px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
   .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
-  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;letter-spacing:-.01em}
+  .it{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
 
-  /* nav */
+  /* NAV */
   nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
-  nav.scrolled{background:rgba(246,242,234,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--stone)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-family:var(--serif);font-size:24px;font-weight:600}
+  nav.scrolled{background:rgba(244,239,230,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--stone)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:-.02em}
   .logo span{color:var(--bronze)}
-  .links{display:flex;gap:30px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
-  .links a{opacity:.7;transition:opacity .2s}
-  .links a:hover{opacity:1}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s}
-  .btn-dark{background:var(--ink);color:var(--ivory)}
-  .btn-dark:hover{background:var(--bronze);transform:translateY(-2px)}
-  .btn-line{border:1px solid var(--ink)}
-  .btn-line:hover{background:var(--ink);color:var(--ivory);transform:translateY(-2px)}
+  .links{display:flex;gap:30px;font-size:14.5px;font-weight:500}
+  .links a{opacity:.65;transition:opacity .2s}.links a:hover{opacity:1}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .2s,background .2s,color .2s;white-space:nowrap}
+  .btn-dark{background:var(--ink);color:var(--ivory)}.btn-dark:hover{background:var(--bronze);transform:translateY(-2px)}
+  .btn-line{border:1.5px solid currentColor}.btn-line:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink);transform:translateY(-2px)}
+  .btn-light{background:var(--ivory);color:var(--ink)}.btn-light:hover{background:var(--bronze-2);transform:translateY(-2px)}
 
-  /* hero */
-  header{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
-  header::before{content:"";position:absolute;right:-12%;top:8%;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,108,.28),transparent 65%);filter:blur(10px)}
-  .hero{position:relative;display:grid;grid-template-columns:1.35fr .65fr;gap:60px;align-items:end}
-  .hero h1{font-size:clamp(52px,8vw,112px);margin:22px 0 28px}
-  .hero h1 em{font-style:italic;color:var(--bronze)}
-  .hero p.lead{font-size:20px;max-width:620px;color:var(--ink-2)}
-  .hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
-  .hero-card{background:var(--ink);color:var(--ivory);border-radius:22px;padding:30px;font-family:var(--mono);font-size:13px}
-  .hero-card .row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(246,242,234,.12)}
-  .hero-card .row:last-child{border:0}
-  .hero-card .row b{font-weight:500;color:var(--bronze-2)}
-  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6FCF8E;margin-right:8px;box-shadow:0 0 0 4px rgba(111,207,142,.18)}
+  /* HERO */
+  header{padding:120px 0 0;position:relative;overflow:hidden}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .hero .kicker{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--stone);padding:7px 14px;border-radius:999px;font-family:var(--mono);font-size:12px;color:var(--ink)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#3DBE6B;box-shadow:0 0 0 4px rgba(61,190,107,.18);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(61,190,107,0)}}
+  .hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.4vw,74px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 22px}
+  .hero h1 .it{font-size:1.12em;color:var(--bronze)}
+  .hero p.lead{font-size:19px;max-width:560px;color:var(--ink-2)}
+  .hero p.lead b{font-weight:600}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center}
+  .mail{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:6px}
+  .mail a{color:var(--ink);border-bottom:1px solid var(--bronze)}
+  .photos{position:relative;height:600px}
+  .ph-main{position:absolute;right:0;top:0;width:78%;height:100%;border-radius:36px 36px 200px 36px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(22,22,20,.45)}
+  .ph-main img{width:100%;height:100%;object-fit:cover}
+  .ph-small{position:absolute;left:0;bottom:60px;width:44%;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:6px solid var(--ivory);box-shadow:0 20px 40px -20px rgba(22,22,20,.4)}
+  .ph-small img{width:100%;height:100%;object-fit:cover}
+  .badge{position:absolute;left:6%;top:40px;background:var(--ink);color:var(--ivory);border-radius:18px;padding:16px 20px;font-family:var(--mono);font-size:12px;line-height:1.5;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+  .badge b{display:block;font-family:var(--display);font-size:30px;letter-spacing:-.02em;color:var(--bronze-2)}
 
-  /* marquee */
-  .marquee{background:var(--ink);color:var(--ivory);overflow:hidden;padding:22px 0;white-space:nowrap}
-  .marquee .track{display:inline-flex;gap:46px;animation:scroll 38s linear infinite;font-family:var(--serif);font-size:30px;font-style:italic}
-  .marquee .track span::after{content:"✦";font-style:normal;color:var(--bronze-2);margin-left:46px;font-size:18px;vertical-align:middle}
+  .bigname{display:block;width:max-content;margin-left:auto;margin-right:auto;font-family:var(--display);font-weight:900;font-size:min(14.6vw,215px);line-height:.8;letter-spacing:-.06em;white-space:nowrap;margin-top:70px;color:var(--ink);text-align:center;user-select:none}
+  .bigname span{color:transparent;-webkit-text-stroke:2px var(--ink)}
+
+  /* MARQUEE */
+  .marquee{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);overflow:hidden;padding:18px 0;white-space:nowrap}
+  .track{display:inline-flex;animation:scroll 40s linear infinite}
+  .track span{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+  .track span::after{content:"✦";color:var(--bronze);font-size:14px}
   @keyframes scroll{to{transform:translateX(-50%)}}
 
   section{padding:120px 0}
-  .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
-  .head h2{font-size:clamp(40px,5.5vw,72px);margin-top:14px;max-width:760px}
-  .head p{max-width:400px;color:var(--muted)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+  .head h2{font-family:var(--display);font-weight:800;font-size:clamp(38px,5vw,66px);line-height:1;letter-spacing:-.035em;margin-top:14px;max-width:780px}
+  .head h2 .it{color:var(--bronze);font-size:1.1em}
+  .head p{max-width:380px;color:var(--muted)}
 
-  /* about */
-  .about{display:grid;grid-template-columns:1fr 1fr;gap:70px}
-  .about blockquote{font-family:var(--serif);font-size:clamp(28px,3.2vw,40px);line-height:1.2;font-style:italic}
-  .about blockquote::before{content:"“";display:block;font-size:90px;line-height:.6;color:var(--bronze)}
-  .about .txt p{margin-bottom:18px;color:var(--ink-2)}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--stone);border:1px solid var(--stone);border-radius:18px;overflow:hidden;margin-top:34px}
-  .stat{background:var(--ivory);padding:24px}
-  .stat b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;line-height:1}
-  .stat span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  /* WORK (dark, image-led like the best portfolios) */
+  #projets{background:var(--ink);color:var(--ivory)}
+  #projets .head p{color:var(--sand)}
+  #projets .head h2 .it{color:var(--bronze-2)}
+  .work{display:grid;grid-template-columns:1fr 1fr;gap:56px 36px}
+  .case{display:flex;flex-direction:column}
+  .case.wide{grid-column:1/-1}
+  .shot{position:relative;border-radius:var(--r);overflow:hidden;background:#222;aspect-ratio:1054/748}
+  .case.wide .shot{aspect-ratio:16/8}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .case:hover .shot img{transform:scale(1.045)}
+  .bar{position:absolute;inset:0 0 auto 0;height:30px;background:rgba(22,22,20,.75);backdrop-filter:blur(6px);display:flex;align-items:center;gap:6px;padding:0 12px;z-index:1}
+  .bar i{width:9px;height:9px;border-radius:50%;background:#555}
+  .bar i:nth-child(1){background:#FF5F57}.bar i:nth-child(2){background:#FEBC2E}.bar i:nth-child(3){background:#28C840}
+  .bar em{font-style:normal;font-family:var(--mono);font-size:11px;color:#bbb;margin-left:10px}
+  .shot .bar ~ img{padding-top:30px;background:#fff}
+  .tagline{position:absolute;right:14px;bottom:14px;z-index:1;background:var(--ivory);color:var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+  .meta{display:flex;justify-content:space-between;gap:24px;margin-top:22px;align-items:start}
+  .meta h3{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.025em;line-height:1.1}
+  .meta .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze-2);margin-bottom:8px;display:block}
+  .meta p{color:#B9B2A5;margin-top:10px;font-size:15.5px;max-width:560px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .chips span{font-family:var(--mono);font-size:11px;padding:5px 11px;border:1px solid rgba(244,239,230,.18);border-radius:999px;color:#D9D2C5}
+  .view{flex-shrink:0;font-weight:600;font-size:14.5px;border-bottom:1.5px solid var(--bronze-2);padding-bottom:2px;margin-top:30px;transition:color .2s}
+  .view:hover{color:var(--bronze-2)}
+  .results{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(244,239,230,.14);border-radius:14px;overflow:hidden;margin-top:18px}
+  .results div{background:#1E1E1B;padding:14px 16px;font-size:13.5px;color:#D9D2C5}
+  .results b{display:block;font-family:var(--display);font-size:20px;color:var(--ivory);letter-spacing:-.02em}
 
-  /* skills */
-  #competences{background:var(--stone)}
-  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .skill{background:var(--ivory);border-radius:22px;padding:38px;position:relative;transition:transform .3s,box-shadow .3s}
-  .skill:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(28,28,26,.25)}
-  .skill .num{font-family:var(--mono);font-size:12px;color:var(--bronze)}
-  .skill h3{font-size:34px;margin:16px 0 12px}
-  .skill p{color:var(--muted);margin-bottom:22px}
-  .tags{display:flex;flex-wrap:wrap;gap:8px}
-  .tags span{font-family:var(--mono);font-size:11.5px;padding:6px 12px;border:1px solid var(--sand);border-radius:999px;color:var(--ink-2)}
+  /* more projects list */
+  .more{margin-top:90px;border-top:1px solid rgba(244,239,230,.16)}
+  .more h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze-2);padding:26px 0 8px;font-weight:500}
+  .row{display:grid;grid-template-columns:1.1fr 1.6fr .9fr;gap:30px;padding:24px 0;border-bottom:1px solid rgba(244,239,230,.16);align-items:baseline;transition:padding .3s,background .3s}
+  .row:hover{padding-left:14px;background:rgba(244,239,230,.03)}
+  .row h5{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .row p{color:#B9B2A5;font-size:15px}
+  .row span{font-family:var(--mono);font-size:11.5px;color:var(--sand);text-align:right}
 
-  /* projects */
-  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
-  .filters button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:10px 18px;border-radius:999px;border:1px solid var(--sand);background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
-  .filters button.on,.filters button:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
-  .projects{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
-  .proj{grid-column:span 4;background:#fff;border:1px solid var(--stone);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s,opacity .3s}
-  .proj.big{grid-column:span 6}
-  .proj:hover{transform:translateY(-5px);box-shadow:0 24px 50px -24px rgba(28,28,26,.3)}
-  .proj.hide{display:none}
-  .cover{height:190px;position:relative;display:flex;align-items:flex-end;padding:22px;color:var(--ivory);overflow:hidden}
-  .proj.big .cover{height:240px}
-  .cover .t{font-family:var(--serif);font-size:34px;line-height:1;position:relative;z-index:1}
-  .cover .k{position:absolute;top:20px;left:22px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;z-index:1}
-  .cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.22),transparent 45%)}
-  .body{padding:24px;display:flex;flex-direction:column;flex:1}
-  .body p{font-size:15.5px;color:var(--muted);margin-bottom:16px}
-  .body ul{list-style:none;margin-bottom:18px}
-  .body li{font-size:14.5px;padding-left:18px;position:relative;margin-bottom:6px;color:var(--ink-2)}
-  .body li::before{content:"→";position:absolute;left:0;color:var(--bronze)}
-  .body .tags{margin-top:auto;margin-bottom:16px}
-  .go{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze);border-top:1px solid var(--stone);padding-top:14px}
-  .go:hover{color:var(--ink)}
-  .c1{background:linear-gradient(135deg,#1C1C1A,#4A3E30)}
-  .c2{background:linear-gradient(135deg,#3B2418,#B07A4B)}
-  .c3{background:linear-gradient(135deg,#8C6A3E,#E2C79A)}
-  .c4{background:linear-gradient(135deg,#5A22B5,#8D3CFF 60%,#F06400)}
-  .c5{background:linear-gradient(135deg,#B3261E,#F2A03D)}
-  .c6{background:linear-gradient(135deg,#1F1A3A,#6A4FA3)}
-  .c7{background:linear-gradient(135deg,#2E5E4E,#9CC5A1)}
-  .c8{background:linear-gradient(135deg,#0F3D5C,#3FA7D6)}
-  .c9{background:linear-gradient(135deg,#0E0E0E,#5B4A3A)}
-  .c10{background:linear-gradient(135deg,#2B3A55,#7C8FB0)}
-  .c11{background:linear-gradient(135deg,#7A4E2D,#D8B48A)}
-  .c12{background:linear-gradient(135deg,#3A3A36,#8E8A80)}
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .skill{background:#fff;border:1px solid var(--stone);border-radius:var(--r);padding:30px 26px;transition:transform .3s,box-shadow .3s,background .3s,color .3s}
+  .skill:hover{transform:translateY(-6px);background:var(--ink);color:var(--ivory);box-shadow:0 26px 50px -26px rgba(22,22,20,.5)}
+  .skill:hover p{color:var(--sand)}
+  .skill .n{font-family:var(--mono);font-size:12px;color:var(--bronze)}
+  .skill h3{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:-.02em;line-height:1.15;margin:46px 0 12px}
+  .skill p{font-size:15px;color:var(--muted);margin-bottom:18px;transition:color .3s}
+  .skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .skill li{font-family:var(--mono);font-size:11px;padding:4px 10px;border:1px solid var(--sand);border-radius:999px}
 
-  /* process */
-  #methode{background:var(--ink);color:var(--ivory)}
-  #methode .head p{color:var(--sand)}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(246,242,234,.12);border-radius:22px;overflow:hidden}
-  .step{background:var(--ink);padding:34px 28px}
-  .step .n{font-family:var(--serif);font-size:56px;color:var(--bronze-2);line-height:1}
-  .step h3{font-size:28px;margin:18px 0 10px}
-  .step p{color:var(--sand);font-size:15px}
+  /* ABOUT */
+  #apropos{background:var(--stone)}
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  .about .pic{border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px -30px rgba(22,22,20,.45)}
+  .about .pic img{width:100%;height:100%;object-fit:cover}
+  .about h2{font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,54px);letter-spacing:-.035em;line-height:1.02;margin:14px 0 24px}
+  .about h2 .it{color:var(--bronze);font-size:1.12em}
+  .about p{color:var(--ink-2);margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+  .stat{background:var(--ivory);border-radius:16px;padding:20px}
+  .stat b{display:block;font-family:var(--display);font-weight:800;font-size:40px;letter-spacing:-.04em;line-height:1}
+  .stat span{font-size:13px;color:var(--muted)}
+  .tl{margin-top:34px;border-top:1px solid var(--sand)}
+  .tl div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--sand);font-size:15px}
+  .tl div span{font-family:var(--mono);font-size:12px;color:var(--bronze);padding-top:3px}
 
-  /* stack */
-  .stack{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-  .stack div h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px;font-weight:500}
-  .stack div li{list-style:none;padding:10px 0;border-bottom:1px solid var(--stone);font-size:15.5px}
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{border-top:2px solid var(--ink);padding-top:22px}
+  .step b{font-family:var(--mono);font-size:12px;color:var(--bronze)}
+  .step h3{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:-.02em;margin:10px 0 8px}
+  .step p{color:var(--muted);font-size:15px}
 
-  /* timeline */
-  .tl{border-left:1px solid var(--sand);margin-left:8px}
-  .tl-item{position:relative;padding:0 0 46px 40px}
-  .tl-item::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ivory);border:2px solid var(--bronze)}
-  .tl-item .when{font-family:var(--mono);font-size:12px;color:var(--bronze);letter-spacing:.08em}
-  .tl-item h3{font-size:32px;margin:6px 0 8px}
-  .tl-item p{color:var(--muted);max-width:720px}
-
-  /* contact */
-  #contact{background:var(--stone);text-align:center}
-  #contact h2{font-size:clamp(46px,7vw,96px);margin:18px auto 24px;max-width:900px}
-  #contact h2 em{color:var(--bronze)}
-  #contact p{color:var(--muted);max-width:560px;margin:0 auto 38px}
-  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  footer{padding:34px 0;font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--stone);border-top:1px solid var(--sand)}
+  /* CONTACT */
+  #contact{background:var(--ink);color:var(--ivory);text-align:center;overflow:hidden;position:relative}
+  #contact h2{font-family:var(--display);font-weight:800;font-size:clamp(46px,8vw,120px);letter-spacing:-.05em;line-height:.95;margin:20px auto 26px}
+  #contact h2 .it{color:var(--bronze-2);font-size:1.1em}
+  #contact p{color:var(--sand);max-width:560px;margin:0 auto 38px}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  #contact .btn-line{color:var(--ivory)}
+  #contact .btn-line:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+  footer{background:var(--ink);color:#8C877D;font-family:var(--mono);font-size:12px;padding:26px 0;border-top:1px solid rgba(244,239,230,.12)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
 
-  @media (max-width:980px){
+  @media (max-width:1020px){
     .hero,.about{grid-template-columns:1fr}
-    .proj,.proj.big{grid-column:span 6}
-    .steps,.stack{grid-template-columns:repeat(2,1fr)}
+    .photos{height:520px;max-width:560px;width:100%;margin:0 auto}
+    .skills{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
     .links{display:none}
   }
-  @media (max-width:640px){
+  @media (max-width:700px){
     section{padding:84px 0}
-    .skills{grid-template-columns:1fr}
-    .proj,.proj.big{grid-column:span 12}
-    .steps,.stack{grid-template-columns:1fr}
-    .stats{grid-template-columns:1fr}
-    .skill{padding:28px}
+    .work{grid-template-columns:1fr}
+    .case.wide .shot{aspect-ratio:1054/748}
+    .meta{flex-direction:column;gap:0}
+    .view{margin-top:16px}
+    .skills,.steps{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:6px}.row span{text-align:left}
+    .photos{height:440px}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+    .stat b{font-size:30px}
+    .tl div{grid-template-columns:1fr;gap:2px}
+    .results{grid-template-columns:1fr}
+    nav .btn{padding:11px 16px;font-size:13px}
   }
-  @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.track{animation:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <nav id="nav">
   <div class="wrap">
-    <a href="#top" class="logo">Osée<span>.</span></a>
+    <a href="#top" class="logo">osée<span>.</span>diampo</a>
     <div class="links">
-      <a href="#apropos">Profil</a>
-      <a href="#competences">Compétences</a>
       <a href="#projets">Projets</a>
-      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#apropos">À propos</a>
+      <a href="#methode">Méthode</a>
     </div>
-    <a href="#contact" class="btn btn-dark">Me contacter</a>
+    <a href="mailto:contact@powamekka.com" class="btn btn-dark">Me contacter ↗</a>
   </div>
 </nav>
 
 <header id="top">
   <div class="wrap hero">
     <div>
-      <span class="label">Portfolio · Rouen · Télétravail</span>
-      <h1>Osée Diampo,<br>je construis du <em>digital</em> qui rapporte.</h1>
-      <p class="lead">Développeur web, intégrateur IA et créateur de contenu. Je conçois des sites sur mesure, des automatisations et des vidéos générées par IA, de l'idée jusqu'à la mise en ligne.</p>
+      <span class="pill"><i></i>Ouvert aux postes & missions · télétravail</span>
+      <h1>Salut, moi c'est Osée. Je crée des sites, des <span class="it">outils IA</span> et du contenu qui font avancer les entreprises.</h1>
+      <p class="lead">Développeur web et intégrateur IA basé à Rouen, fondateur de <b>Powamekka</b>. Ancien footballeur pro, autodidacte, je livre des projets complets : code, paiement, design, vidéo et acquisition.</p>
       <div class="ctas">
-        <a href="#projets" class="btn btn-dark">Voir les projets ↓</a>
-        <a href="#contact" class="btn btn-line">Discutons</a>
+        <a href="#projets" class="btn btn-dark">Voir mes projets ↓</a>
+        <a href="https://www.linkedin.com/in/osee-diampo/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn ↗</a>
       </div>
+      <p class="mail" style="margin-top:18px">Écris-moi : <a href="mailto:contact@powamekka.com">contact@powamekka.com</a></p>
     </div>
-    <aside class="hero-card reveal">
-      <div class="row"><span><i class="dot"></i>Statut</span><b>Disponible</b></div>
-      <div class="row"><span>Rôle</span><b>Fondateur, Powamekka</b></div>
-      <div class="row"><span>Stack</span><b>Next.js · Supabase · Stripe</b></div>
-      <div class="row"><span>IA</span><b>Claude · Higgsfield</b></div>
-      <div class="row"><span>Langues</span><b>Français · Anglais</b></div>
-      <div class="row"><span>Mode</span><b>100 % à distance</b></div>
-    </aside>
+    <div class="photos reveal">
+      <div class="ph-main"><img src="img/portrait.jpg" alt="Portrait d'Osée Diampo" fetchpriority="high"></div>
+      <div class="ph-small"><img src="img/kymia-produits.jpg" alt="Boutique Atelier Kymia créée par Osée" style="object-position:left center"></div>
+      <div class="badge"><b>15+</b>projets livrés<br>de A à Z</div>
+    </div>
   </div>
+  <div class="bigname" aria-hidden="true">OSÉE <span>DIAMPO</span></div>
 </header>
 
 <div class="marquee" aria-hidden="true">
   <div class="track">
-    <span>Développement web</span><span>Intégration IA</span><span>Automatisation</span><span>E-commerce</span><span>Vidéo IA</span><span>Motion design</span><span>SEO</span><span>Stratégie de contenu</span>
-    <span>Développement web</span><span>Intégration IA</span><span>Automatisation</span><span>E-commerce</span><span>Vidéo IA</span><span>Motion design</span><span>SEO</span><span>Stratégie de contenu</span>
+    <span>Next.js</span><span>Intégration IA</span><span>Supabase</span><span>Stripe</span><span>Shopify</span><span>Automatisation</span><span>Vidéo IA</span><span>Motion design</span><span>SEO</span><span>Meta Ads</span><span>Branding</span>
+    <span>Next.js</span><span>Intégration IA</span><span>Supabase</span><span>Stripe</span><span>Shopify</span><span>Automatisation</span><span>Vidéo IA</span><span>Motion design</span><span>SEO</span><span>Meta Ads</span><span>Branding</span>
   </div>
 </div>
 
-<section id="apropos">
-  <div class="wrap about">
-    <div class="reveal">
-      <span class="label">01 · Profil</span>
-      <blockquote style="margin-top:26px">Le terrain m'a appris la discipline. Le web m'a appris à construire seul, vite, et jusqu'au bout.</blockquote>
+<section id="projets">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="label">Projets sélectionnés</span><h2>Des sites en ligne, des <span class="it">clients réels.</span></h2></div>
+      <p>Chaque projet ci-dessous est en ligne et a été conçu, codé et livré par moi, du design jusqu'au paiement.</p>
     </div>
-    <div class="txt reveal">
-      <p>Ancien footballeur professionnel, j'ai joué plus de 100 matchs en National (Ligue 3) au poste de milieu. J'ai gardé de cette carrière l'exigence, le sens du collectif et l'habitude de progresser chaque jour.</p>
-      <p>Je suis entièrement autodidacte. J'ai appris le développement web, le marketing et l'intelligence artificielle par la pratique, projet après projet, jusqu'à fonder <strong>Powamekka</strong> en 2025 : une agence digitale qui crée des sites sur mesure, intègre l'IA dans les entreprises et produit du contenu.</p>
-      <p>Aujourd'hui je livre des projets complets : code, paiement en ligne, identité visuelle, vidéo, acquisition. Je travaille en autonomie, à distance, et j'aime les équipes qui avancent vite.</p>
-      <div class="stats">
-        <div class="stat"><b>15+</b><span>Projets livrés</span></div>
-        <div class="stat"><b>100+</b><span>Matchs pros joués</span></div>
-        <div class="stat"><b>94</b><span>Score PageSpeed atteint</span></div>
-      </div>
+
+    <div class="work">
+      <article class="case wide reveal">
+        <a class="shot" href="https://powamekka.com" target="_blank" rel="noopener">
+          <div class="bar"><i></i><i></i><i></i><em>powamekka.com</em></div>
+          <img src="img/powamekka.jpg" alt="Page d'accueil du site Powamekka" loading="lazy">
+          <span class="tagline">Mon agence</span>
+        </a>
+        <div class="meta">
+          <div>
+            <span class="k">Agence digitale · Next.js · Stripe</span>
+            <h3>Powamekka, mon agence de conseil IA & sites web</h3>
+            <p>Site complet reconstruit sur un design system maison. Paiement Stripe Checkout et webhooks développés de A à Z, blog en Markdown, SEO technique (JSON-LD, sitemap, Open Graph).</p>
+            <div class="chips"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Stripe</span><span>SEO</span><span>Vercel</span></div>
+          </div>
+          <a class="view" href="https://powamekka.com" target="_blank" rel="noopener">Voir le site ↗</a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <a class="shot" href="https://gmk-kitoko.vercel.app" target="_blank" rel="noopener">
+          <div class="bar"><i></i><i></i><i></i><em>gmk-kitoko.vercel.app</em></div>
+          <img src="img/gmk.jpg" alt="Site GMK Kitoko Paris" loading="lazy">
+          <span class="tagline">Client</span>
+        </a>
+        <div class="meta">
+          <div>
+            <span class="k">Coiffure afro · Réservation + boutique</span>
+            <h3>GMK Kitoko Paris</h3>
+            <p>Réservation en ligne sur mesure, boutique Shopify headless et acompte par Stripe. Carte blanche totale du client sur la conception.</p>
+            <div class="chips"><span>Next.js</span><span>Supabase</span><span>Shopify</span><span>Stripe</span></div>
+          </div>
+          <a class="view" href="https://gmk-kitoko.vercel.app" target="_blank" rel="noopener">Voir ↗</a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <a class="shot" href="https://atelier-kymia.com" target="_blank" rel="noopener">
+          <div class="bar"><i></i><i></i><i></i><em>atelier-kymia.com</em></div>
+          <img src="img/kymia.jpg" alt="Site Atelier Kymia" loading="lazy">
+          <span class="tagline">Ma marque</span>
+        </a>
+        <div class="meta">
+          <div>
+            <span class="k">Bijoux · Marque créée de zéro</span>
+            <h3>Atelier Kymia</h3>
+            <p>Nom, histoire, charte, site e-commerce, vidéo d'ambiance et photos produits retouchées par IA. La marque vend déjà à de vraies clientes.</p>
+            <div class="chips"><span>Branding</span><span>E-commerce</span><span>IA générative</span><span>TikTok</span></div>
+          </div>
+          <a class="view" href="https://atelier-kymia.com" target="_blank" rel="noopener">Voir ↗</a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <a class="shot" href="https://burger-station-92.vercel.app" target="_blank" rel="noopener">
+          <div class="bar"><i></i><i></i><i></i><em>burger-station-92.vercel.app</em></div>
+          <img src="img/burger.jpg" alt="Site Burger Station 92" loading="lazy">
+          <span class="tagline">Client</span>
+        </a>
+        <div class="meta">
+          <div>
+            <span class="k">Restauration · Site vitrine & commande</span>
+            <h3>Burger Station 92</h3>
+            <p>Site d'un fast-food de Bois-Colombes pensé pour le mobile : menu, panier, commande et mise en avant des avis Google.</p>
+            <div class="chips"><span>Web design</span><span>Responsive</span><span>Vercel</span></div>
+          </div>
+          <a class="view" href="https://burger-station-92.vercel.app" target="_blank" rel="noopener">Voir ↗</a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <a class="shot" href="https://leazly.netlify.app" target="_blank" rel="noopener">
+          <div class="bar"><i></i><i></i><i></i><em>leazly.netlify.app</em></div>
+          <img src="img/leazly.jpg" alt="Site Leazly" loading="lazy">
+          <span class="tagline">Produit</span>
+        </a>
+        <div class="meta">
+          <div>
+            <span class="k">Mobilité · Comparateur</span>
+            <h3>Leazly</h3>
+            <p>Comparateur de leasing de voitures électriques avec simulateur de mensualité en direct et formulaires de mise en relation.</p>
+            <div class="chips"><span>Simulateur</span><span>Netlify</span><span>Formulaires</span></div>
+          </div>
+          <a class="view" href="https://leazly.netlify.app" target="_blank" rel="noopener">Voir ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="more reveal">
+      <h4>Et aussi</h4>
+      <div class="row"><h5>SAM · mission conseil</h5><p>Marketing de pré-lancement d'une application RH pour le secteur de la santé : landing pages, mascotte animée en vidéo IA, tunnel sur 5 mois, deck stratégique.</p><span>Landing · Vidéo IA · Stratégie</span></div>
+      <div class="row"><h5>« Le Système » · pub vidéo</h5><p>Publicité cinématographique 9:16 pour Powamekka avec mon avatar IA et ma voix clonée, montage final de 46 secondes.</p><span>Higgsfield · Avatar · Voix IA</span></div>
+      <div class="row"><h5>Kaelune</h5><p>Plateforme française de voyance en Next.js 14 avec paiements Stripe et PayPal.</p><span>Next.js · Stripe · PayPal</span></div>
+      <div class="row"><h5>BellyZen</h5><p>Boutique Shopify optimisée : score PageSpeed passé de 77 à 94/100, campagnes Meta Ads ciblées.</p><span>Shopify · Performance · Ads</span></div>
+      <div class="row"><h5>Automatisation & CRM</h5><p>Scoring automatique de candidatures avec l'API Claude, CRM Notion pour un cabinet d'avocats, prospection LinkedIn automatisée avec outil d'audit.</p><span>API Claude · Apps Script · Notion</span></div>
+      <div class="row"><h5>Livres de coloriage KDP</h5><p>Série de livres pour enfants publiés sur Amazon, illustrations générées par IA avec une signature visuelle cohérente.</p><span>IA générative · Canva · KDP</span></div>
     </div>
   </div>
 </section>
@@ -239,184 +343,37 @@
 <section id="competences">
   <div class="wrap">
     <div class="head reveal">
-      <div><span class="label">02 · Compétences</span><h2>Quatre métiers, une seule personne.</h2></div>
+      <div><span class="label">Compétences</span><h2>Quatre métiers, <span class="it">une seule personne.</span></h2></div>
       <p>Je couvre toute la chaîne : je conçois, je code, je crée le contenu et je fais venir les clients.</p>
     </div>
     <div class="skills">
-      <article class="skill reveal">
-        <span class="num">A / Développement web</span>
-        <h3>Sites & applications sur mesure</h3>
-        <p>Sites vitrines, e-commerce et applications web en Next.js, avec base de données, réservation, paiement en ligne et SEO technique. Déploiement continu depuis GitHub.</p>
-        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span><span>Stripe</span><span>Shopify headless</span><span>Vercel</span><span>Netlify</span></div>
-      </article>
-      <article class="skill reveal">
-        <span class="num">B / Intelligence artificielle</span>
-        <h3>IA & automatisation</h3>
-        <p>J'intègre l'IA dans les outils du quotidien : développement assisté par IA, scoring automatique de candidatures avec l'API Claude, CRM, workflows et outils d'audit pour la prospection.</p>
-        <div class="tags"><span>Claude & Claude Code</span><span>API LLM</span><span>Google Apps Script</span><span>Notion</span><span>Waalaxy</span><span>Prompt engineering</span></div>
-      </article>
-      <article class="skill reveal">
-        <span class="num">C / Création de contenu</span>
-        <h3>Vidéo IA & motion design</h3>
-        <p>Avatars IA, clonage de voix, publicités cinématographiques, mascottes de marque et reels. Je produis des vidéos verticales prêtes à publier sur TikTok, Instagram et LinkedIn.</p>
-        <div class="tags"><span>Higgsfield</span><span>Avatars IA</span><span>Voix IA</span><span>Motion design</span><span>Canva</span><span>Reels & TikTok</span></div>
-      </article>
-      <article class="skill reveal">
-        <span class="num">D / Marketing & business</span>
-        <h3>Acquisition & e-commerce</h3>
-        <p>Stratégie de marque, tunnels de vente, publicité Meta, stratégie TikTok, prospection LinkedIn et propositions commerciales. Je lance et je vends mes propres produits.</p>
-        <div class="tags"><span>Meta Ads</span><span>SEO</span><span>Branding</span><span>Funnels</span><span>Copywriting</span><span>Amazon KDP</span></div>
-      </article>
+      <div class="skill reveal"><span class="n">01</span><h3>Développement web</h3><p>Sites vitrines, e-commerce et applications avec base de données, réservation et paiement.</p><ul><li>Next.js</li><li>TypeScript</li><li>Tailwind</li><li>Supabase</li><li>Stripe</li><li>Shopify</li></ul></div>
+      <div class="skill reveal"><span class="n">02</span><h3>IA & automatisation</h3><p>L'IA branchée dans les outils du quotidien pour gagner du temps et mieux décider.</p><ul><li>Claude Code</li><li>API LLM</li><li>Apps Script</li><li>Notion</li><li>Waalaxy</li></ul></div>
+      <div class="skill reveal"><span class="n">03</span><h3>Vidéo IA & motion</h3><p>Avatars, voix clonées, publicités et reels verticaux prêts à publier.</p><ul><li>Higgsfield</li><li>Avatars IA</li><li>Voice cloning</li><li>Motion design</li></ul></div>
+      <div class="skill reveal"><span class="n">04</span><h3>Marketing & business</h3><p>Branding, tunnels de vente, publicité, prospection et propositions commerciales.</p><ul><li>Meta Ads</li><li>SEO</li><li>TikTok</li><li>Copywriting</li><li>Funnels</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="projets">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="label">03 · Projets</span><h2>Une sélection de travaux réels.</h2></div>
-      <p>Projets clients, produits personnels et expérimentations. Chaque projet a été conçu et livré par mes soins.</p>
-    </div>
-    <div class="filters reveal">
-      <button class="on" data-f="all">Tous</button>
-      <button data-f="web">Web</button>
-      <button data-f="ecom">E-commerce</button>
-      <button data-f="ia">IA & vidéo</button>
-      <button data-f="auto">Automatisation</button>
-    </div>
-    <div class="projects">
-
-      <article class="proj big reveal" data-cat="web ia">
-        <div class="cover c1"><span class="k">Agence · Mon entreprise</span><span class="t">Powamekka</span></div>
-        <div class="body">
-          <p>Le site de mon agence digitale, reconstruit sur un design system maison baptisé « Hikari ».</p>
-          <ul>
-            <li>Next.js, TypeScript et Tailwind, déployé en continu sur Vercel</li>
-            <li>Paiement Stripe Checkout et webhooks développés de A à Z</li>
-            <li>Blog en Markdown et SEO complet : JSON-LD, sitemap, images Open Graph</li>
-          </ul>
-          <div class="tags"><span>Next.js</span><span>Stripe</span><span>SEO</span><span>Design system</span></div>
-          <a class="go" href="https://powamekka.com" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj big reveal" data-cat="web ecom">
-        <div class="cover c2"><span class="k">Client · Coiffure afro</span><span class="t">GMK Kitoko Paris</span></div>
-        <div class="body">
-          <p>Site complet pour une marque de coiffure afro avec boutique de produits, conçu en carte blanche.</p>
-          <ul>
-            <li>Système de réservation sur mesure avec Next.js et Supabase</li>
-            <li>Boutique Shopify en mode headless</li>
-            <li>Acompte et paiement en ligne via Stripe</li>
-          </ul>
-          <div class="tags"><span>Next.js</span><span>Supabase</span><span>Shopify</span><span>Stripe</span></div>
-          <a class="go" href="https://gmk-kitoko.vercel.app" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="ecom ia">
-        <div class="cover c3"><span class="k">Ma marque · Bijoux</span><span class="t">Atelier Kymia</span></div>
-        <div class="body">
-          <p>Marque de bracelets créée de zéro : nom, histoire, charte graphique, site e-commerce et stratégie TikTok. Les premières ventes sont réalisées.</p>
-          <ul>
-            <li>Vidéo d'ambiance en boucle et photos produits retouchées par IA</li>
-            <li>Positionnement « Un bijou pour porter sa paix »</li>
-          </ul>
-          <div class="tags"><span>Branding</span><span>E-commerce</span><span>TikTok</span></div>
-          <a class="go" href="https://atelier-kymia.com" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="web ia">
-        <div class="cover c4"><span class="k">Mission conseil · Santé</span><span class="t">SAM</span></div>
-        <div class="body">
-          <p>Accompagnement marketing d'une application de gestion du personnel soignant avant son lancement.</p>
-          <ul>
-            <li>Landing pages de campagne et site vitrine</li>
-            <li>Mascotte animée en vidéo IA avec voix off</li>
-            <li>Tunnel de pré-lancement sur 5 mois et deck stratégique</li>
-          </ul>
-          <div class="tags"><span>Landing page</span><span>Vidéo IA</span><span>Stratégie</span></div>
-          <a class="go" href="https://solution-sam.fr" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="ia">
-        <div class="cover c9"><span class="k">Vidéo · Publicité</span><span class="t">Le Système</span></div>
-        <div class="body">
-          <p>Publicité cinématographique verticale pour Powamekka, réalisée entièrement avec l'IA.</p>
-          <ul>
-            <li>Avatar IA personnel « Ozance » à l'écran</li>
-            <li>Voix off générée à partir de ma propre voix clonée</li>
-            <li>Montage final de 46 secondes au format 9:16</li>
-          </ul>
-          <div class="tags"><span>Higgsfield</span><span>Avatar IA</span><span>Voice cloning</span></div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="web">
-        <div class="cover c5"><span class="k">Client · Restauration</span><span class="t">Burger Station 92</span></div>
-        <div class="body">
-          <p>Site vitrine d'un restaurant de burgers, pensé pour donner faim et faire passer commande sur mobile.</p>
-          <div class="tags"><span>Web design</span><span>Responsive</span><span>Vercel</span></div>
-          <a class="go" href="https://burger-station-92.vercel.app" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="web ecom">
-        <div class="cover c6"><span class="k">Produit · Voyance</span><span class="t">Kaelune</span></div>
-        <div class="body">
-          <p>Plateforme française de voyance et de divination avec paiement intégré.</p>
-          <ul><li>Next.js 14, paiements Stripe et PayPal</li></ul>
-          <div class="tags"><span>Next.js</span><span>Stripe</span><span>PayPal</span></div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="ecom">
-        <div class="cover c7"><span class="k">E-commerce · Shopify</span><span class="t">BellyZen</span></div>
-        <div class="body">
-          <p>Boutique Shopify en dropshipping, optimisée pour la vitesse et la publicité.</p>
-          <ul>
-            <li>Score PageSpeed passé de 77 à 94/100</li>
-            <li>Campagnes Meta Ads ciblées</li>
-          </ul>
-          <div class="tags"><span>Shopify</span><span>Performance</span><span>Meta Ads</span></div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="web">
-        <div class="cover c8"><span class="k">Produit · Mobilité</span><span class="t">Leazly</span></div>
-        <div class="body">
-          <p>Comparateur de leasing de véhicules électriques avec formulaires de contact intégrés.</p>
-          <div class="tags"><span>Web</span><span>Netlify</span><span>Formulaires</span></div>
-          <a class="go" href="https://leazly.netlify.app" target="_blank" rel="noopener">Voir le site ↗</a>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="auto ia">
-        <div class="cover c10"><span class="k">Automatisation · IA</span><span class="t">Recrutement de créateurs</span></div>
-        <div class="body">
-          <p>Formulaire d'inscription relié à Google Sheets par Apps Script, avec un scoring automatique des profils par l'API Claude.</p>
-          <div class="tags"><span>Apps Script</span><span>API Claude</span><span>Google Sheets</span></div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="auto">
-        <div class="cover c11"><span class="k">Outils métier</span><span class="t">CRM & prospection</span></div>
-        <div class="body">
-          <p>CRM Notion pour un cabinet d'avocats, CRM juridique LexFlow en Next.js, et système de prospection LinkedIn automatisé avec outil d'audit en ligne.</p>
-          <div class="tags"><span>Notion</span><span>Next.js</span><span>Waalaxy</span><span>Netlify</span></div>
-        </div>
-      </article>
-
-      <article class="proj reveal" data-cat="ia">
-        <div class="cover c12"><span class="k">Édition · Amazon KDP</span><span class="t">Livres de coloriage</span></div>
-        <div class="body">
-          <p>Chaîne de production de livres de coloriage pour enfants publiés sur Amazon, avec illustrations générées par IA et une signature visuelle cohérente sur toute la série.</p>
-          <div class="tags"><span>IA générative</span><span>Canva</span><span>KDP</span></div>
-        </div>
-      </article>
-
+<section id="apropos">
+  <div class="wrap about">
+    <div class="pic reveal"><img src="img/atelier.jpg" alt="Osée au travail dans son atelier" loading="lazy"></div>
+    <div class="reveal">
+      <span class="label">À propos</span>
+      <h2>Du terrain de foot <span class="it">au code.</span></h2>
+      <p>J'ai joué plus de 100 matchs en National (Ligue 3) au poste de milieu. Cette carrière m'a donné la discipline, l'esprit d'équipe et l'habitude de progresser chaque jour.</p>
+      <p>Ensuite j'ai tout appris seul : le développement web, le marketing et l'intelligence artificielle, projet après projet, jusqu'à fonder Powamekka en 2025. Je travaille à distance, en autonomie, et j'aime les équipes qui avancent vite.</p>
+      <div class="stats">
+        <div class="stat"><b>15+</b><span>projets livrés</span></div>
+        <div class="stat"><b>100+</b><span>matchs pros</span></div>
+        <div class="stat"><b>94</b><span>score PageSpeed</span></div>
+      </div>
+      <div class="tl">
+        <div><span>2025 → AUJOURD'HUI</span>Fondateur de Powamekka, agence de conseil IA, automatisation et sites web</div>
+        <div><span>EN PARALLÈLE</span>Développeur web freelance, projets clients et produits personnels</div>
+        <div><span>AVANT</span>Footballeur professionnel, plus de 100 matchs en National</div>
+        <div><span>LANGUES</span>Français, anglais écrit très bon niveau</div>
+      </div>
     </div>
   </div>
 </section>
@@ -424,74 +381,39 @@
 <section id="methode">
   <div class="wrap">
     <div class="head reveal">
-      <div><span class="label">04 · Méthode</span><h2>Comment je travaille.</h2></div>
-      <p>Un cadre simple qui permet de livrer vite sans sacrifier la qualité.</p>
+      <div><span class="label">Méthode</span><h2>Comment je <span class="it">travaille.</span></h2></div>
     </div>
     <div class="steps reveal">
-      <div class="step"><span class="n">01</span><h3>Comprendre</h3><p>J'identifie l'objectif business, la cible et ce qui doit changer après le projet.</p></div>
-      <div class="step"><span class="n">02</span><h3>Concevoir</h3><p>Architecture, design system et contenus sont posés avant la première ligne de code.</p></div>
-      <div class="step"><span class="n">03</span><h3>Construire</h3><p>Je développe avec l'IA comme accélérateur et je déploie en continu pour montrer l'avancée.</p></div>
-      <div class="step"><span class="n">04</span><h3>Faire grandir</h3><p>SEO, contenu vidéo et publicité prennent le relais pour amener des visiteurs et des clients.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="label">05 · Outils</span><h2>Ma boîte à outils.</h2></div>
-    </div>
-    <div class="stack reveal">
-      <div><h4>Code</h4><ul><li>Next.js / React</li><li>TypeScript</li><li>Tailwind CSS</li><li>HTML / CSS / JS</li><li>Git & GitHub</li></ul></div>
-      <div><h4>Données & paiement</h4><ul><li>Supabase</li><li>Stripe</li><li>Shopify</li><li>PayPal / SumUp</li><li>Google Sheets & Apps Script</li></ul></div>
-      <div><h4>IA</h4><ul><li>Claude & Claude Code</li><li>Higgsfield</li><li>Gemini</li><li>DeepSeek</li><li>Copilot</li></ul></div>
-      <div><h4>Marketing</h4><ul><li>Meta Ads</li><li>TikTok & Instagram</li><li>LinkedIn & Waalaxy</li><li>Notion</li><li>Canva</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="parcours" style="padding-top:0">
-  <div class="wrap">
-    <div class="head reveal">
-      <div><span class="label">06 · Parcours</span><h2>Du terrain au code.</h2></div>
-    </div>
-    <div class="tl">
-      <div class="tl-item reveal"><span class="when">2025 → AUJOURD'HUI</span><h3>Fondateur de Powamekka</h3><p>Agence digitale basée à Rouen : sites sur mesure, conseil en IA, automatisation et stratégie de contenu pour des entreprises, des marques et des indépendants.</p></div>
-      <div class="tl-item reveal"><span class="when">EN PARALLÈLE</span><h3>Développeur web freelance</h3><p>Projets clients et produits personnels livrés de bout en bout : e-commerce, réservation, paiement, vidéo IA et acquisition.</p></div>
-      <div class="tl-item reveal"><span class="when">AUTOFORMATION</span><h3>Développement, marketing & IA</h3><p>Apprentissage autodidacte, par la pratique et par les projets réels. Anglais écrit de très bon niveau.</p></div>
-      <div class="tl-item reveal" style="padding-bottom:0"><span class="when">AVANT</span><h3>Footballeur professionnel</h3><p>Plus de 100 matchs en National (Ligue 3) au poste de milieu de terrain. Discipline, travail d'équipe et gestion de la pression.</p></div>
+      <div class="step"><b>01</b><h3>Comprendre</h3><p>L'objectif business, la cible et ce qui doit changer après le projet.</p></div>
+      <div class="step"><b>02</b><h3>Concevoir</h3><p>Architecture, design system et contenus posés avant la première ligne de code.</p></div>
+      <div class="step"><b>03</b><h3>Construire</h3><p>Développement accéléré par l'IA, déployé en continu pour montrer l'avancée.</p></div>
+      <div class="step"><b>04</b><h3>Faire grandir</h3><p>SEO, vidéo et publicité prennent le relais pour amener des clients.</p></div>
     </div>
   </div>
 </section>
 
 <section id="contact">
   <div class="wrap reveal">
-    <span class="label">07 · Contact</span>
-    <h2>Un projet, un poste ? <em>Parlons-en.</em></h2>
-    <p>Je suis ouvert aux postes et missions en développement web, intégration de l'IA et création de contenu digital, en télétravail.</p>
+    <span class="label" style="color:var(--bronze-2)">Contact</span>
+    <h2>Un poste, un projet ?<br><span class="it">Parlons-en.</span></h2>
+    <p>Ouvert aux postes et missions en développement web, intégration de l'IA et création de contenu digital, en télétravail.</p>
     <div class="contact-links">
-      <a class="btn btn-dark" href="mailto:contact@powamekka.com">contact@powamekka.com</a>
+      <a class="btn btn-light" href="mailto:contact@powamekka.com">contact@powamekka.com</a>
       <a class="btn btn-line" href="https://www.linkedin.com/in/osee-diampo/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn btn-line" href="https://github.com/ozaance" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn btn-line" href="https://powamekka.com" target="_blank" rel="noopener">Powamekka ↗</a>
     </div>
   </div>
 </section>
-
-<footer>
-  <div class="wrap"><span>© 2026 Osée Diampo Sengele</span><span>Conçu et codé à la main, à Rouen</span></div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Osée Diampo Sengele · Rouen</span><span>Conçu et codé par moi</span></div></footer>
 
 <script>
+  const bn=document.querySelector('.bigname');
+  function fit(){bn.style.fontSize='100px';const w=bn.parentElement.clientWidth*0.96;bn.style.fontSize=Math.min(230,100*w/bn.scrollWidth)+'px'}
+  document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
   const nav=document.getElementById('nav');
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    const f=b.dataset.f;
-    document.querySelectorAll('.proj').forEach(p=>{p.classList.toggle('hide',f!=='all'&&!p.dataset.cat.split(' ').includes(f));if(!p.classList.contains('hide'))p.classList.add('in')});
-  }));
 </script>
 </body>
 </html>
